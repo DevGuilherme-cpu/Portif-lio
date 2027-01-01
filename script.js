@@ -225,6 +225,11 @@
   }
 
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // O vídeo toca só quando aparece na tela e respeita "reduzir movimento"
+  const video = document.querySelector("video[data-autoplay]");
+  if (video && !calm.matches && "IntersectionObserver" in window) new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) video.play().catch(() => {}); else video.pause();
+  }, { threshold: .4 }).observe(video);
   const stage = document.querySelector("[data-parallax]");
   if (matchMedia("(pointer: fine)").matches) document.querySelector(".hero").addEventListener("pointermove", e => {
     if (calm.matches) return;
